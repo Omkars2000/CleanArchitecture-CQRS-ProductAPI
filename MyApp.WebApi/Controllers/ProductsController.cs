@@ -30,7 +30,14 @@ namespace MyApp.WebApi.Controllers
                 return BadRequest(ModelState);
             }
             var poductId = await _mediator.Send(command);
-            return CreatedAtAction(nameof(GetAllProducts), new {id  = poductId}, null);
+            return CreatedAtAction(nameof(GetAllProducts), new { id = poductId }, null);
+        }
+
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetAllProducts(int id)
+        {
+            var products = _mediator.Send(new GetProductByIdQuery(id));
+            return Ok(products);
         }
     }
 }
